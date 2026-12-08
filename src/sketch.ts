@@ -1,4 +1,10 @@
+/*  
+    Functionality written by me in Dec 2024 using JavaScript on p5.js web editor.
+    In Dec 2026 formatted by Claude 5.5 to use TypeScript and p5 library.
+*/
+
 import p5 from "p5";
+import fontUrl from "./assets/fonts/font.ttf?url";
 
 type AzAlt = [number, number, number];
 
@@ -11,7 +17,7 @@ export const sketch = (p: p5) => {
   let font: p5.Font;
 
   p.preload = () => {
-    font = p.loadFont("/font.ttf");
+    font = p.loadFont(fontUrl);
   };
 
   class Sun implements Body {
@@ -191,7 +197,7 @@ export const sketch = (p: p5) => {
       dy = radius * 0.99 - centerY;
       // return null; // y is outside the circle
     }
-    //                          straighten top and bot of straight shadow
+    // straighten top and bot of straight shadow
     const dx =
       Math.sqrt(radius * radius - dy * dy) +
       ((p.pow(p.abs((2 * dy) / moonSize), 2) * moonSize) / 25) *
@@ -356,9 +362,7 @@ export const sketch = (p: p5) => {
     azimuth: number,
     altitude: number,
     latitude: number,
-    coeff: number,
     sWidth: number,
-    sHeight: number,
     fov: number,
     horizonHeight: number,
   ): p5.Vector {
@@ -462,7 +466,6 @@ export const sketch = (p: p5) => {
   function drawLineGuides(
     scr: p5.Graphics,
     scrWidth: number,
-    scrHeight: number,
     horizonHeight: number,
   ): void {
     scr.stroke("white");
@@ -743,9 +746,7 @@ export const sketch = (p: p5) => {
         moonAa[0],
         moonAa[1],
         lats[i],
-        3,
         scrWidth,
-        scrHeight,
         fov,
         horizonHeight,
       );
@@ -753,9 +754,7 @@ export const sketch = (p: p5) => {
         sunAa[0],
         sunAa[1],
         lats[i],
-        3,
         scrWidth,
-        scrHeight,
         fov,
         horizonHeight,
       );
@@ -772,7 +771,7 @@ export const sketch = (p: p5) => {
         drawTerrainMask(scr[i], skyCol, terrainTops[i], scrWidth, scrHeight);
       }
 
-      drawLineGuides(scr[i], scrWidth, scrHeight, horizonHeight);
+      drawLineGuides(scr[i], scrWidth, horizonHeight);
 
       p.image(scr[i], screenX, screenY);
 

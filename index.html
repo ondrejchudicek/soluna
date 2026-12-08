@@ -5,10 +5,85 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>soluna</title>
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body style="margin: 0">
     <div style="height: 100dvh; width: 100dvw" id="app">
       <div id="canvas" style="height: 100%; width: 100%"></div>
+    </div>
+    <div id="guide">
+      <div
+        id="close"
+        style="position: absolute; top: 0.7rem; right: 1rem; font-size: 2rem"
+      >
+        x
+      </div>
+      <div
+        style="
+          height: 90%;
+          width: 90%;
+          display: flex;
+          flex-direction: column;
+          row-gap: 2rem;
+          overflow: scroll;
+          scrollbar-width: none;
+        "
+      >
+        <div style="text-align: center; font-size: 2rem">Guide</div>
+        <div style="font-size: 1rem">
+          Visualization of Sun and Moon orbits today and in the future, anywhere
+          on Earth. The top left screen displays the current state on the
+          specified coordinates, and each subsequent screen x days or months in
+          the future, based on the mode. The third mode shows current state at
+          random coordinates. There are also timelapse modes that when toggled
+          start on the current state and fast forward to the future.
+        </div>
+        <div style="font-size: 1rem">
+          <div style="font-size: 1.5rem">Controls</div>
+          <ul>
+            <li>h: show guide</li>
+            <li>f: toggles fullscreen</li>
+            <li>
+              m: cycles through modes (monthly -> daily -> random geolocations)
+            </li>
+            <li>
+              t: cycles timelapse modes (1x -> 1000x -> 43200x {2 seconds per
+              day} )
+            </li>
+            <li>p: cycles framerate (20 -> 60 -> 4)</li>
+          </ul>
+        </div>
+        <div style="font-size: 1rem">
+          <div style="font-size: 1.5rem">Data</div>
+          <ul>
+            <li>T: local time in hours</li>
+            <li>JD: time in Julian Days</li>
+            <li>M: local month</li>
+            <li>Lat, Lon: Local Earth coordinates</li>
+            <li>p: Moon phase, 0 is new Moon, 0.5 full Moon</li>
+            <li>L: lambda, longitude in ecliptic geocentric coordinates</li>
+            <li>B: beta, latitude in ecliptic geocentric coordinates</li>
+            <li>RA: right ascension, equatorial geocentric coordinates</li>
+            <li>d: declination, equatorial geocentric coordinates</li>
+            <li>Az: azimuth</li>
+            <li>Al: altitude</li>
+          </ul>
+        </div>
+        <div style="font-size: 1rem">
+          <div style="font-size: 1.5rem">Visualization</div>
+          <p>
+            The screen shows a view with horizontal FOV of 180° and 90°
+            vertically. The view faces south on the northern hemisphere and
+            vice-versa. The view attemts to project a half dome onto a plane, in
+            this case half ellipse. The azimuth and altitude is converted
+            directly to x, y coordinates first, then the top of the screen is
+            compacted horizontally to conform to an ellipse. Sometimes the
+            objects arent in the available view whwn they are behind the viewer
+            i.e. in summer when the sun sets further north. In such cases they
+            are projected forward and rendered slightly transparent.
+          </p>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/p5.ts"></script>
   </body>
