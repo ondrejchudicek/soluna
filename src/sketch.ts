@@ -581,7 +581,7 @@ export const sketch = (p: p5) => {
     }
   }
 
-  p.keyPressed = () => {
+  p.keyPressed = async () => {
     if (p.key === "f") {
       const fs = p.fullscreen();
       p.fullscreen(!fs);
@@ -591,10 +591,15 @@ export const sketch = (p: p5) => {
       if (timelapseSpeed == 1) {
         millisAtSwitched = p.millis();
         timelapseSpeed = 1000;
+        await showStatus("Speed 1000x");
       } else if (timelapseSpeed == 1000) {
         millisAtSwitched = p.millis();
         timelapseSpeed = 43200;
-      } else timelapseSpeed = 1;
+        await showStatus("Speed 43200x");
+      } else {
+        timelapseSpeed = 1;
+        await showStatus("Speed 1x");
+      }
       lastBlink = 0;
     }
 
@@ -607,18 +612,21 @@ export const sketch = (p: p5) => {
           lons[i] = lon;
           timeOffsets[i] = i * 2592000;
         }
+        await showStatus("Monthly mode");
       } else if (mode == 1) {
         for (let i = 0; i < lats.length; i++) {
           lats[i] = lat;
           lons[i] = lon;
           timeOffsets[i] = i * 86400;
         }
+        await showStatus("Daily mode");
       } else {
         for (let i = 0; i < lats.length; i++) {
           lats[i] = p.random(-90, 90);
           lons[i] = p.random(-180, 180);
           timeOffsets[i] = 0;
         }
+        await showStatus("Random geolocations");
       }
     }
 
@@ -626,18 +634,21 @@ export const sketch = (p: p5) => {
       if (fps == 0) {
         p.frameRate(20);
         fps = 1;
+        await showStatus("FPS: 20");
       } else if (fps == 1) {
         p.frameRate(60);
         fps = 2;
+        await showStatus("FPS: 60");
       } else {
         p.frameRate(4);
         fps = 0;
+        await showStatus("FPS: 4");
       }
     }
   };
 
   // touch controls, dont looke here
-  p.mouseClicked = () => {
+  p.mouseClicked = async () => {
     //if (!isTouch) return;
 
     if (!p.fullscreen()) {
@@ -647,10 +658,15 @@ export const sketch = (p: p5) => {
         if (timelapseSpeed == 1) {
           millisAtSwitched = p.millis();
           timelapseSpeed = 1000;
+          await showStatus("Speed 1000x");
         } else if (timelapseSpeed == 1000) {
           millisAtSwitched = p.millis();
           timelapseSpeed = 43200;
-        } else timelapseSpeed = 1;
+          await showStatus("Speed 43200x");
+        } else {
+          timelapseSpeed = 1;
+          await showStatus("Speed 1x");
+        }
       } else if (p.mouseX > p.width / 3) {
         mode = (mode + 1) % 3; // was % 3
 
@@ -660,26 +676,32 @@ export const sketch = (p: p5) => {
             lons[i] = lon;
             timeOffsets[i] = i * 2592000;
           }
+          await showStatus("Monthly mode");
         } else if (mode == 1) {
           for (let i = 0; i < lats.length; i++) {
             lats[i] = lat;
             lons[i] = lon;
             timeOffsets[i] = i * 86400;
           }
+          await showStatus("Daily mode");
         } else {
           for (let i = 0; i < lats.length; i++) {
             lats[i] = p.random(-90, 90);
             lons[i] = p.random(-180, 180);
             timeOffsets[i] = 0;
           }
+          await showStatus("Random geolocations");
         }
       } else {
         if (p.abs(p.frameRate() - 4) < 1) {
           p.frameRate(20);
+          await showStatus("FPS: 20");
         } else if (p.abs(p.frameRate() - 20) < 1) {
           p.frameRate(60);
+          await showStatus("FPS: 60");
         } else {
           p.frameRate(4);
+          await showStatus("FPS: 4");
         }
       }
     }

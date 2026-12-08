@@ -16,13 +16,18 @@
         left: 50%;
         transform: translate(-50%, -50%);
         display: flex;
-        background-color: #000000ff;
+        background-color: #000000e0;
+        backdrop-filter: blur(10px);
         opacity: 0;
+        pointer-events: none;
         z-index: 30;
         color: white;
       "
     >
-      <div style="text-align: center; padding: 3rem; font-size: 1.5rem"></div>
+      <div
+        id="statusText"
+        style="text-align: center; padding: 3rem; font-size: 2rem"
+      ></div>
     </div>
     <div
       id="rotateWarning"
@@ -32,8 +37,10 @@
         left: 50%;
         transform: translate(-50%, -50%);
         display: flex;
-        background-color: #000000ff;
+        background-color: #000000e0;
+        backdrop-filter: blur(10px);
         opacity: 0;
+        pointer-events: none;
         z-index: 30;
         color: white;
       "

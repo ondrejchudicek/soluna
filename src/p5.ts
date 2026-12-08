@@ -14,7 +14,10 @@ function closeGuide() {
 }
 
 function closeRotateWarning() {
-  if (rotateWarning) rotateWarning.style.opacity = "0";
+  if (rotateWarning) {
+    rotateWarning.style.opacity = "0";
+    rotateWarning.style.pointerEvents = "none";
+  }
 }
 
 if (close) {
@@ -31,4 +34,7 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-if (width < height && rotateWarning) rotateWarning.style.opacity = "1";
+if (width < height && rotateWarning) {
+  rotateWarning.style.opacity = "1";
+  rotateWarning.style.pointerEvents = "auto";
+}

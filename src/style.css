@@ -13,6 +13,8 @@
 body {
   font-family: "Mono", "Courier New", Courier, monospace;
   line-height: 1.7rem;
+  background-color: black;
+  overflow: hidden;
 }
 
 #guide {
@@ -28,6 +30,7 @@ body {
   justify-content: center;
   align-items: center;
   background-color: #000000e0;
+  backdrop-filter: blur(10px);
   z-index: 20;
   color: white;
 }
