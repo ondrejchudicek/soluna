@@ -8,13 +8,65 @@
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body style="margin: 0">
+    <div
+      id="status"
+      style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        background-color: #000000ff;
+        opacity: 0;
+        z-index: 30;
+        color: white;
+      "
+    >
+      <div style="text-align: center; padding: 3rem; font-size: 1.5rem"></div>
+    </div>
+    <div
+      id="rotateWarning"
+      style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        background-color: #000000ff;
+        opacity: 0;
+        z-index: 30;
+        color: white;
+      "
+    >
+      <div style="text-align: center; padding: 3rem; font-size: 1.5rem">
+        Prefer rotating the screen and reload the page.
+      </div>
+      <div
+        id="closeRotateButton"
+        style="
+          position: absolute;
+          top: 0.7rem;
+          right: 1rem;
+          font-size: 2rem;
+          cursor: pointer;
+        "
+      >
+        x
+      </div>
+    </div>
     <div style="height: 100dvh; width: 100dvw" id="app">
       <div id="canvas" style="height: 100%; width: 100%"></div>
     </div>
     <div id="guide">
       <div
         id="close"
-        style="position: absolute; top: 0.7rem; right: 1rem; font-size: 2rem"
+        style="
+          position: absolute;
+          top: 0.7rem;
+          right: 1rem;
+          font-size: 2rem;
+          cursor: pointer;
+        "
       >
         x
       </div>
@@ -44,13 +96,16 @@
             <li>h: show guide</li>
             <li>f: toggles fullscreen</li>
             <li>
-              m: cycles through modes (monthly -> daily -> random geolocations)
+              m, click middle on touchscreen: cycles through modes (monthly ->
+              daily -> random geolocations)
             </li>
             <li>
-              t: cycles timelapse modes (1x -> 1000x -> 43200x {2 seconds per
-              day} )
+              t, click right on touchscreen: cycles timelapse modes (1x -> 1000x
+              -> 43200x {2 seconds per day} )
             </li>
-            <li>p: cycles framerate (20 -> 60 -> 4)</li>
+            <li>
+              p, click left on touchscreen: cycles framerate (20 -> 60 -> 4)
+            </li>
           </ul>
         </div>
         <div style="font-size: 1rem">

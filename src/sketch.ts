@@ -5,6 +5,7 @@
 
 import p5 from "p5";
 import fontUrl from "./assets/fonts/font.ttf?url";
+import showStatus from "./showStatus";
 
 type AzAlt = [number, number, number];
 
@@ -12,6 +13,8 @@ interface Body {
   transparent(): void;
   opaque(): void;
 }
+
+const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
 export const sketch = (p: p5) => {
   let font: p5.Font;
@@ -633,6 +636,55 @@ export const sketch = (p: p5) => {
     }
   };
 
+  // touch controls, dont looke here
+  p.mouseClicked = () => {
+    //if (!isTouch) return;
+
+    if (!p.fullscreen()) {
+      p.fullscreen(true);
+    } else {
+      if (p.mouseX > (p.width / 3) * 2) {
+        if (timelapseSpeed == 1) {
+          millisAtSwitched = p.millis();
+          timelapseSpeed = 1000;
+        } else if (timelapseSpeed == 1000) {
+          millisAtSwitched = p.millis();
+          timelapseSpeed = 43200;
+        } else timelapseSpeed = 1;
+      } else if (p.mouseX > p.width / 3) {
+        mode = (mode + 1) % 3; // was % 3
+
+        if (mode == 0) {
+          for (let i = 0; i < lats.length; i++) {
+            lats[i] = lat;
+            lons[i] = lon;
+            timeOffsets[i] = i * 2592000;
+          }
+        } else if (mode == 1) {
+          for (let i = 0; i < lats.length; i++) {
+            lats[i] = lat;
+            lons[i] = lon;
+            timeOffsets[i] = i * 86400;
+          }
+        } else {
+          for (let i = 0; i < lats.length; i++) {
+            lats[i] = p.random(-90, 90);
+            lons[i] = p.random(-180, 180);
+            timeOffsets[i] = 0;
+          }
+        }
+      } else {
+        if (p.abs(p.frameRate() - 4) < 1) {
+          p.frameRate(20);
+        } else if (p.abs(p.frameRate() - 20) < 1) {
+          p.frameRate(60);
+        } else {
+          p.frameRate(4);
+        }
+      }
+    }
+  };
+
   const unixTime: number = Date.now() / 1000;
   let moon: Moon;
   let sun: Sun;
@@ -652,8 +704,8 @@ export const sketch = (p: p5) => {
   let timelapseSpeed = 1;
   let millisAtSwitched = 0;
   let lastBlink = 0;
-  const screensHor = 4;
-  const screensVert = 3;
+  const screensHor = isTouch ? 3 : 4;
+  const screensVert = isTouch ? 2 : 3;
   const screensNumber = 30;
   const fov = 180;
   let terrains: p5.Graphics[] = [];
