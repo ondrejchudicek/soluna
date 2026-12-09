@@ -649,7 +649,7 @@ export const sketch = (p: p5) => {
 
   // touch controls, dont looke here
   p.mouseClicked = async () => {
-    //if (!isTouch) return;
+    if (!isTouch) return;
 
     if (!p.fullscreen()) {
       p.fullscreen(true);
@@ -737,7 +737,11 @@ export const sketch = (p: p5) => {
   p.setup = () => {
     p.frameRate(20);
     p.noStroke();
-    p.createCanvas(p.windowWidth, p.windowHeight);
+    if (isTouch) {
+      p.createCanvas(p.displayWidth, p.displayHeight);
+    } else {
+      p.createCanvas(p.windowWidth, p.windowHeight);
+    }
     p.colorMode(p.HSB);
     p.textFont(font, 20);
     p.noiseSeed(155);
